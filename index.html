@@ -14,7 +14,7 @@ header,footer,.row,#tip,#step,.flex{display:flex;align-items:center;gap:8px}head
 body{-webkit-user-select:none;overscroll-behavior:none;-webkit-touch-callout:none}
 button,select{touch-action:manipulation}
 #clean{background:#ecd4ac;color:#12252d}
-body.clean :is(header,footer,#tip,#step,#move,#rise,#flight,#shade,#hint,#back,#panel,#pins,#gesture,#credit){display:none!important}
+body.clean :is(header,footer,#tip,#step,#move,#rise,#flight,#shade,#hint,#back,#panel,#pins,#gesture,#credit,#joy,#m-elev){display:none!important}
 body.clean #stage{cursor:none}
 #gesture{display:none}#panel .row{flex-wrap:wrap}#panel .row button{min-height:34px}
 #wait p{font-size:13px;letter-spacing:.6px;color:#b7caca;margin-top:13px}
@@ -54,6 +54,30 @@ body.clean #stage{cursor:none}
 .wait-card{position:relative;z-index:1;padding:24px 30px;border-radius:18px;border:1px solid #e6f0fa38;background:#10252dcc;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 40px #06131a66;max-width:min(90vw,380px)}
 .wait-bar{height:3px;width:100%;border-radius:3px;background:#ffffff24;overflow:hidden;margin-top:14px}
 .wait-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#e2c79a,#ffe7b8);border-radius:3px;transition:width .18s ease}
+#joy,#m-elev{display:none;position:fixed;z-index:4;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+@media(max-width:850px),(pointer:coarse){
+ #gesture{display:none!important}
+ #tip{top:calc(126px + env(safe-area-inset-top))}
+ #credit{bottom:calc(97px + env(safe-area-inset-bottom));font-size:10px}
+ #step{left:auto;right:max(16px,env(safe-area-inset-right));bottom:calc(120px + env(safe-area-inset-bottom))}
+ #joy{display:flex;align-items:center;justify-content:center;left:max(16px,env(safe-area-inset-left));bottom:calc(114px + env(safe-area-inset-bottom));width:108px;height:108px;border-radius:50%;border:1px solid #e6f0fa48;background:#10252d9e;box-shadow:0 6px 22px #05131a55}
+ #joy.on{border-color:#f2d9acaa;background:#10252dc4}
+ #joy span{position:absolute;font-size:9px;color:#e2c79a88;pointer-events:none;line-height:1}
+ #joy .jt{top:7px}#joy .jb{bottom:7px}#joy .jl{left:8px}#joy .jr{right:8px}
+ #joy-knob{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe8be,#dfb97a);border:2px solid #fff6e0cc;box-shadow:0 3px 12px #05131a88;pointer-events:none;transition:transform .08s ease-out}
+ #joy.on #joy-knob{transition:none}
+ #m-elev{display:flex;flex-direction:column;gap:8px;right:max(16px,env(safe-area-inset-right));bottom:calc(118px + env(safe-area-inset-bottom))}
+ #m-elev button{width:46px;height:46px;padding:0;border-radius:50%;font-size:16px;display:grid;place-items:center;border:1px solid #e6f0fa48;background:#10252dc4;color:#f7f5ea;box-shadow:0 4px 16px #05131a55;touch-action:none}
+ #m-elev button.on{background:#f2d9ac;color:#132e36;border-color:#f2d9ac}
+}
+@media(max-height:560px) and (max-width:950px), (max-height:560px) and (pointer:coarse){
+ #joy{width:92px;height:92px;left:max(14px,env(safe-area-inset-left));bottom:calc(58px + env(safe-area-inset-bottom))}
+ #joy-knob{width:36px;height:36px}
+ #m-elev{right:max(14px,env(safe-area-inset-right));bottom:calc(60px + env(safe-area-inset-bottom));gap:6px}
+ #m-elev button{width:40px;height:40px;font-size:14px}
+ #step{right:max(14px,env(safe-area-inset-right));bottom:calc(62px + env(safe-area-inset-bottom))}
+ #credit{left:auto;right:max(12px,env(safe-area-inset-right));top:calc(42px + env(safe-area-inset-top));bottom:auto;transform:none}
+}
 </style>
 <div id="stage"><img id="poster" hidden></div><div id="shade"></div><div id="pins"></div>
 <header><div class="brand"><small>SHENZHEN　/　FUTIAN</small><h1>福田，一日之间</h1></div><div class="flex">
@@ -64,13 +88,15 @@ body.clean #stage{cursor:none}
 <div class="row panel"><select id="building" aria-label="按建筑选层"><option value="0">图书馆</option><option value="1">音乐厅</option><option value="2">书城</option></select><div id="levels"></div><button id="switch">到室内</button></div></div>
 <div id="rise"><button data-key="e">升 E</button><button data-key="q">降 Q</button></div>
 <div id="move" hidden><button aria-label="向左转" data-key="arrowleft">↶</button><button aria-label="向前" data-key="w">↑</button><button aria-label="向右转" data-key="arrowright">↷</button><button aria-label="向左平移" data-key="a">←</button><button aria-label="向后" data-key="s">↓</button><button aria-label="向右平移" data-key="d">→</button></div>
-<div id="gesture"><span>左下拖动 · 移动</span><span>中间 · 转头</span><span>右下 · 升降</span></div><footer><div class="panel"><button id="home">鸟瞰</button><select id="loc" aria-label="选择地点"></select><button id="go">到这里</button><button id="layers">图层</button></div><div class="panel"><select id="route" aria-label="选择路线"></select><button id="reverse">反向</button><button class="hot" id="play">带我走</button><button id="speed">1×</button></div></footer>
+<div id="gesture"><span>左下拖动 · 移动</span><span>中间 · 转头</span><span>右下 · 升降</span></div>
+<div id="joy" aria-label="移动摇杆"><span class="jt">▲</span><span class="jb">▼</span><span class="jl">◀</span><span class="jr">▶</span><div id="joy-knob"></div></div>
+<div id="m-elev"><button aria-label="上升" data-key="e">▲</button><button aria-label="下降" data-key="q">▼</button></div><footer><div class="panel"><button id="home">鸟瞰</button><select id="loc" aria-label="选择地点"></select><button id="go">到这里</button><button id="layers">图层</button></div><div class="panel"><select id="route" aria-label="选择路线"></select><button id="reverse">反向</button><button class="hot" id="play">带我走</button><button id="speed">1×</button></div></footer>
 <div id="credit">Designed by Zhang Ruihua</div>
 <button id="back" hidden>返回三维</button><div id="hint" hidden></div>
 <section class="panel" id="panel" hidden></section>
 <dialog class="panel" id="guide"><button style="float:right" id="close">关闭</button><small>福田 · 建筑散步</small><h2>从早晨，到亮灯以后</h2>
 <p><b>沉浸</b>　点「沉浸」或按 H 隐藏按钮、地标和场景文字。双击或长按画面中央，或按 H / Esc 恢复。自动散步和配乐都会继续。</p>
-<p><b>手机</b>　按住左下方空白处拖动，向前、后或两侧移动。拖动画面中央转头，按住右下边缘上下拖动升降。也可以双指捏合或张开，调整远近。建议横屏体验。</p>
+<p><b>手机</b>　用左下角摇杆前后左右自由移动，拖动画面空白处转头环视（支持双手同时操作）。自由飞行时点按右下角 ▲ / ▼ 升降；双击建筑或地面可穿过玻璃直接飞入该处，双指捏合调整远近（环绕模式下双指拖动可平移）。</p>
 <p><b>第一次来书城</b>　选「南区 · 大台阶」看看讲台，也可以在下方路线里选「北区 · 到童书区」，点「带我走」。</p>
 <p><b>自由飞行 F</b>　Mac 开启三指拖移后，三指拖动转头，也可按住触控板拖动。双指上下滑动进退，左右滑动转向。按住 Shift 拖动平移。双击画面飞近那一处，玻璃不会拦住你。</p>
 <p>WASD 前后左右，方向键转头与俯仰。按 E 上升、Q 下降，Shift 加速。仍可穿过墙、玻璃和室内楼板。下降时会停在地面以上，北区中庭可飞入童书区。选左上角建筑和楼层，或按 [ 和 ] 换层。按 I 到室外，再按一次回原位。R 回到选定地点，迷路时点「鸟瞰」。</p><p><b>留一个座位</b>　找到喜欢的视角时按 B，去别处逛完再按 V 回来。可记住一个位置，刷新页面后清除。</p>
@@ -85,7 +111,7 @@ let failed=false
 const retry=()=>{if(failed)return;failed=true;displayStatus.innerHTML='载入中断，<a href="">点此重试</a>。也可在系统浏览器打开。';if(barFill)barFill.style.width='0%'}
 if(location.protocol==='file:')displayStatus.textContent='请将发布包部署到网站，离线浏览请使用单文件版。'
 else{
- let jsReq=fetch('./explore.js').then(r=>{if(!r.ok)throw new Error('js');return r.text()})
+ let jsReq=fetch('./explore.js?v=2').then(r=>{if(!r.ok)throw new Error('js');return r.text()})
  jsReq.catch(()=>{})
  let req=new XMLHttpRequest()
  req.open('GET','./city.bin');req.responseType='arraybuffer';req.timeout=120000
