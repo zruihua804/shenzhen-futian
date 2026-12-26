@@ -111,7 +111,7 @@ let failed=false
 const retry=()=>{if(failed)return;failed=true;displayStatus.innerHTML='载入中断，<a href="">点此重试</a>。也可在系统浏览器打开。';if(barFill)barFill.style.width='0%'}
 if(location.protocol==='file:')displayStatus.textContent='请将发布包部署到网站，离线浏览请使用单文件版。'
 else{
- let jsReq=fetch('./explore.js?v=2').then(r=>{if(!r.ok)throw new Error('js');return r.text()})
+ let jsReq=fetch('./explore.js?v=3').then(r=>{if(!r.ok)throw new Error('js');return r.text()})
  jsReq.catch(()=>{})
  let req=new XMLHttpRequest()
  req.open('GET','./city.bin');req.responseType='arraybuffer';req.timeout=120000
